@@ -4,21 +4,15 @@ class ApplicationController < ActionController::Base
 
   before_action :authenticate_user!
 
-  # Share current user with all Inertia pages
   inertia_share do
-    if current_user
-      {
-        auth: {
-          user: {
-            id: current_user.id,
-            name: current_user.name,
-            email: current_user.email
-          }
-        }
-      }
+    shared = {}
+    shared[:auth] = if current_user
+      { user: { id: current_user.id, name: current_user.name, email: current_user.email } }
     else
-      { auth: { user: nil } }
+      { user: nil }
     end
+    shared[:flash] = { notice: flash[:notice], alert: flash[:alert] }.compact
+    shared
   end
 
   private

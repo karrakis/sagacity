@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Sagacity</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, sans-serif; background: #fafaf9; color: #1c1917; min-height: 100svh; display: flex; flex-direction: column; }
+      .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+      .auth-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 1rem; padding: 2rem; width: 100%; max-width: 380px; }
+      .brand { text-align: center; margin-bottom: 1.75rem; }
+      .brand a { font-size: 1.5rem; font-weight: 700; color: #4338ca; text-decoration: none; }
+      .brand p { font-size: 0.875rem; color: #78716c; margin-top: 0.25rem; }
+      h2 { font-size: 1.125rem; font-weight: 600; margin-bottom: 1.25rem; }
+      label { display: block; font-size: 0.8125rem; font-weight: 500; color: #44403c; margin-bottom: 0.3rem; }
+      input[type=email], input[type=password], input[type=text] {
+        width: 100%; border: 1px solid #d6d3d1; border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem; font-size: 0.875rem; outline: none; background: #fff;
+      }
+      input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px #e0e7ff; }
+      .field { margin-bottom: 1rem; }
+      .field-check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: #57534e; margin-bottom: 1rem; }
+      .btn { display: block; width: 100%; background: #4338ca; color: #fff; border: none;
+        border-radius: 0.5rem; padding: 0.625rem; font-size: 0.875rem; font-weight: 500;
+        cursor: pointer; text-align: center; text-decoration: none; margin-top: 0.25rem; }
+      .btn:hover { background: #3730a3; }
+      .links { margin-top: 1.25rem; font-size: 0.8125rem; text-align: center; color: #78716c; }
+      .links a { color: #4338ca; text-decoration: none; }
+      .links a:hover { text-decoration: underline; }
+      .links br { line-height: 2; }
+      .flash-notice { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; border-radius: 0.5rem; padding: 0.625rem 0.875rem; font-size: 0.8125rem; margin-bottom: 1rem; }
+      .flash-alert  { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 0.5rem; padding: 0.625rem 0.875rem; font-size: 0.8125rem; margin-bottom: 1rem; }
+      .errors { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 0.5rem; padding: 0.75rem 0.875rem; font-size: 0.8125rem; margin-bottom: 1rem; }
+      .errors ul { padding-left: 1.25rem; }
+    </style>
+  </head>
+  <body>
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="brand">
+          <a href="/">Sagacity</a>
+          <p>A reading platform for writers and readers</p>
+        </div>
+        <% if flash[:notice] %><div class="flash-notice"><%= flash[:notice] %></div><% end %>
+        <% if flash[:alert]  %><div class="flash-alert"><%= flash[:alert] %></div><% end %>
+        <%= yield %>
+      </div>
+    </div>
+  </body>
+</html>
