@@ -5,18 +5,29 @@ Rails.application.routes.draw do
 
   # OmniAuth failure path
   get "/users/auth/failure", to: "users/omniauth_callbacks#failure", as: :omniauth_failure
-  root 'inertia_example#index'
-  get 'inertia-example', to: 'inertia_example#index'
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Main feed
+  root "feed#index"
+
+  get "feed", to: "feed#index", as: :feed
+
+  # Stories and nested resources
+  resources :stories do
+    resources :chapters, module: :stories, only: %i[show new create edit update destroy]
+    resource :saved_story, only: %i[create destroy]
+    resource :rating, only: [:create]
+  end
+
+  # Inline comments are nested under chapters but use an absolute controller path
+  # to avoid double-module namespace from the stories/chapters nesting
+  resources :stories, only: [] do
+    resources :chapters, only: [] do
+      resources :inline_comments, controller: "stories/inline_comments", only: %i[create destroy]
+    end
+  end
+
+  # Follow/unfollow a user
+  resources :follows, only: %i[create destroy], param: :followed_id
+
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end
